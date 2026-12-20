@@ -185,6 +185,27 @@ body{font-size:16px}.eyebrow{font-size:12px}.badge{font-size:11px}.button,.text-
 .member{font-size:16px}
 @media(max-width:620px){.org-core-list{grid-template-columns:repeat(3,1fr)}.org-past{flex-wrap:wrap;gap:14px 40px}.org-past>div:first-child{width:100%;text-align:center}}
 
+/* 아카이브: SHIFT 활동 / 부원 기록 */
+.view-tabs{display:flex;gap:26px;margin-bottom:30px;border-bottom:1px solid var(--line)}
+.view-tabs button{padding:0 2px 13px;margin-bottom:-1px;border-bottom:2px solid transparent;font-size:17px;font-weight:800;letter-spacing:-.4px;color:var(--muted)}
+.view-tabs button.active{color:var(--ink);border-color:var(--blue)}
+.record-year+.record-year{margin-top:64px}
+.record-list{border:1px solid var(--line);border-radius:17px;background:#fff}
+.record{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:20px;padding:24px 26px;border-bottom:1px solid var(--line)}
+.record:last-child{border-bottom:0}
+.record-period{font-size:13px;font-weight:700;line-height:1.75;color:var(--muted)}
+.record-meta{display:flex;align-items:center;flex-wrap:wrap;gap:9px;font-size:13px;color:var(--muted)}
+.record h3{font-size:18px;margin:10px 0 0;letter-spacing:-.4px}
+.record p{font-size:14px;line-height:1.7;margin:6px 0 0;color:var(--muted)}
+.record .record-result{display:flex;align-items:center;gap:6px;color:var(--ink);font-weight:700}
+.record-result svg{width:16px;flex:none;color:#07966b}
+.record .text-link{align-self:start}
+@media(max-width:620px){.record{grid-template-columns:1fr;gap:9px;padding:20px}}
+
+/* 관리자: 부원 기록 시기 선택 */
+.record-period-picker{display:flex;flex-wrap:wrap;gap:10px 20px;font-size:12px}
+.record-period-picker b{width:100%}
+
 /* 활동 사진 관리 */
 .photo-grid{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:10px}
 .photo-thumb{position:relative;width:86px;height:86px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}

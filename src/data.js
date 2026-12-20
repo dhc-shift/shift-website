@@ -12,7 +12,7 @@ export const menuGroups = [
     { label: '진행 중인 활동', desc: '지금 신청하거나 참여할 수 있어요', to: 'activities', icon: Sparkles },
     { label: '커피챗', desc: '선배에게 같이 물어보기', to: 'coffee-chat', icon: Coffee },
     { label: '일정', desc: '이번 달 활동 달력', to: 'activities#calendar', icon: CalendarDays },
-    { label: '지난 활동', desc: '함께 만든 기록', to: 'archive', icon: Archive }
+    { label: '아카이브', desc: '함께 만든 기록', to: 'archive', icon: Archive }
   ] },
   { label: '소식', sections: ['board', 'documents'], items: [
     { label: '공지사항', desc: '운영 안내', to: 'board?category=공지사항', icon: Bell },
@@ -50,3 +50,7 @@ export const dday = startDate => {
 };
 
 export const typeColor = type => ({프로젝트:'blue',스터디:'mint',세미나:'purple',행사:'yellow'}[type] || 'blue');
+
+// 부원 기록의 종류(배지 색)와 시기. DB의 member_records 제약과 같은 값이어야 합니다.
+export const recordTypes = {'공모전·대회':'yellow','대외활동':'purple','스터디':'mint','프로젝트':'blue','인턴·연구실':'lime','기타':'gray'};
+export const recordPeriods = ['겨울방학','1학기','여름방학','2학기'];

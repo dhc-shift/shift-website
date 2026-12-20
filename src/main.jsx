@@ -39,6 +39,7 @@ function App(){
   const [coffeeChats,setCoffeeChats]=useState([]);
   const [myCoffeeApps,setMyCoffeeApps]=useState([]);
   const [coffeeAdmin,setCoffeeAdmin]=useState({applications:[],hosts:[],privates:[]});
+  const [memberRecords,setMemberRecords]=useState([]);
   const [loading,setLoading]=useState(isSupabaseConfigured);
   const [loadError,setLoadError]=useState(false);
 
@@ -49,7 +50,7 @@ function App(){
   const loadData=async(currentUser=user)=>{
     if(!supabase)return;
     try{
-      const [{data:news},{data:eventRows},{data:noticeRows},{data:documentRows},{data:summaryRow},{data:itemRows},{data:activityRows},{data:bannerRows},{data:coffeeRows}]=await Promise.all([
+      const [{data:news},{data:eventRows},{data:noticeRows},{data:documentRows},{data:summaryRow},{data:itemRows},{data:activityRows},{data:bannerRows},{data:coffeeRows},{data:recordRows}]=await Promise.all([
         supabase.from('newsletters').select('*').order('published_at',{ascending:false}),
         supabase.from('calendar_events').select('*').order('event_date'),
         supabase.from('notices').select('*').order('is_pinned',{ascending:false}).order('published_at',{ascending:false}),
@@ -58,11 +59,13 @@ function App(){
         supabase.from('mileage_items').select('*').order('base_score',{ascending:false}),
         supabase.from('activities').select('*, activity_members(id,member_name,student_id,member_role), activity_photos(id,photo_path)').order('created_at',{ascending:false}),
         supabase.from('banners').select('*').order('sort_order').order('created_at'),
-        supabase.from('coffee_chats').select('*').order('created_at',{ascending:false})
+        supabase.from('coffee_chats').select('*').order('created_at',{ascending:false}),
+        supabase.from('member_records').select('*').order('year',{ascending:false}).order('created_at')
       ]);
       setNewsletters((news||[]).map(item=>({...item,file_url:supabase.storage.from('newsletters').getPublicUrl(item.file_path).data.publicUrl})));
       setEvents(eventRows||[]);
       setCoffeeChats(coffeeRows||[]);
+      setMemberRecords(recordRows||[]);
       setNotices(noticeRows||[]);
       setDocuments((documentRows||[]).map(item=>({...item,file_url:supabase.storage.from('documents').getPublicUrl(item.file_path).data.publicUrl})));
       setMemberSummary(summaryRow||null);
@@ -129,7 +132,7 @@ function App(){
         <Route path="/" element={<Home setPage={setPage} notices={notices} activities={activities} user={user} banners={banners}/>}/>
         <Route path="/about" element={<About summary={memberSummary}/>}/>
         <Route path="/activities" element={<Activities calendarEvents={events} user={user} activities={activities} setPage={setPage}/>}/>
-        <Route path="/archive" element={<Archive activities={activities}/>}/>
+        <Route path="/archive" element={<Archive activities={activities} records={memberRecords}/>}/>
         <Route path="/board" element={<Board newsletters={newsletters} notices={notices} documents={documents} user={user}/>}/>
         <Route path="/documents/:documentId" element={<DocumentViewer documents={documents}/>}/>
         <Route path="/mileage" element={<Mileage setPage={setPage} user={user} memberStats={memberStats} history={mileageHistory} summary={memberSummary} items={mileageItems}/>}/>
@@ -139,7 +142,7 @@ function App(){
         <Route path="/mypage" element={user?<MyPage setPage={setPage} profile={profile} memberStats={memberStats} activities={activities} coffeeChats={coffeeChats} myCoffeeApps={myCoffeeApps} refresh={()=>loadData(user)}/>:<LoginPage user={user} profile={profile} setPage={setPage}/>}/>
         <Route path="/login" element={<LoginPage user={user} profile={profile} setPage={setPage}/>}/>
         <Route path="/reset" element={<UpdatePasswordPage setPage={setPage}/>}/>
-        <Route path="/admin" element={<AdminPage profile={profile} newsletters={newsletters} events={events} members={members} notices={notices} documents={documents} suggestions={suggestions} activities={activities} roster={roster} banners={banners} coffeeChats={coffeeChats} coffeeAdmin={coffeeAdmin} refresh={()=>loadData(user)}/>}/>
+        <Route path="/admin" element={<AdminPage profile={profile} newsletters={newsletters} events={events} members={members} notices={notices} documents={documents} suggestions={suggestions} activities={activities} roster={roster} banners={banners} coffeeChats={coffeeChats} coffeeAdmin={coffeeAdmin} memberRecords={memberRecords} refresh={()=>loadData(user)}/>}/>
         <Route path="*" element={<NotFound setPage={setPage}/>}/>
       </Routes>}
     </main>

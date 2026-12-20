@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { Bell, ChevronRight, Coffee, GalleryHorizontal, CalendarDays, CalendarX, ExternalLink, FileText, FolderArchive, Image as ImageIcon, Lightbulb, ListChecks, Mail, MessageSquareText, Pencil, Pin, Plus, Trash2, Upload, UserPlus, Users, X } from 'lucide-react';
-import { eventTone, typeColor } from '../data.js';
+import { Bell, ChevronRight, Coffee, GalleryHorizontal, CalendarDays, CalendarX, ExternalLink, FileText, FolderArchive, Image as ImageIcon, Lightbulb, ListChecks, Mail, MessageSquareText, NotebookPen, Pencil, Pin, Plus, Trash2, Upload, UserPlus, Users, X } from 'lucide-react';
+import { eventTone, recordPeriods, recordTypes, typeColor } from '../data.js';
 import { supabase } from '../supabase.js';
 import { ActivityIcon, AdminList, Badge, Button, SectionHead } from '../components/ui.jsx';
 import CoffeeChatAdmin from './AdminCoffeeChat.jsx';
 
 const adminMenu=[
-  ['프로그램',[['activities','활동',Lightbulb],['coffee','커피챗',Coffee],['events','일정',CalendarDays]]],
+  ['프로그램',[['activities','활동',Lightbulb],['coffee','커피챗',Coffee],['events','일정',CalendarDays],['records','부원 기록',NotebookPen]]],
   ['소식',[['notices','공지사항',Bell],['newsletters','뉴스레터',Mail],['documents','자료실',FolderArchive],['suggestions','건의함',MessageSquareText]]],
   ['사이트',[['banners','홈 배너',GalleryHorizontal],['members','회원 권한',Users]]]
 ];
@@ -31,7 +31,7 @@ function todayItems({suggestions,activities,newsletters,coffeeChats}){
 
 function TodayAdmin({items,openTab}){return <><SectionHead eyebrow="TODAY" title="오늘 할 일" text="지금 확인이 필요한 일만 모았습니다."/>{items.length?<div className="today-list">{items.map(x=><button className="today-row" onClick={()=>openTab(x.tab)} key={x.title}><span className="today-icon"><x.icon/></span><span><b>{x.title}</b><small>{x.text}</small></span><strong>{x.count}</strong><ChevronRight size={17}/></button>)}</div>:<div className="board-empty"><ListChecks/><h3>지금 처리할 일이 없어요</h3><p>확인이 필요한 일이 생기면 이곳에 표시됩니다.</p></div>}</>}
 
-export default function AdminPage({ profile, newsletters, events, members, notices, documents, suggestions, activities, roster, banners, coffeeChats = [], coffeeAdmin = {}, refresh }) {
+export default function AdminPage({ profile, newsletters, events, members, notices, documents, suggestions, activities, roster, banners, coffeeChats = [], coffeeAdmin = {}, memberRecords = [], refresh }) {
   const [tab,setTab]=useState('today');
   const [activityMode,setActivityMode]=useState('active');
   const [notice,setNotice]=useState('');
@@ -39,7 +39,7 @@ export default function AdminPage({ profile, newsletters, events, members, notic
   const openTab=id=>{setTab(id);setNotice('')};
   const today=todayItems({suggestions,activities,newsletters,coffeeChats});
   const todayCount=today.reduce((sum,x)=>sum+x.count,0);
-  return <><section className="admin-hero"><div className="container"><span className="eyebrow">SHIFT ADMIN</span><h1>운영 관리</h1><p>웹사이트의 운영 데이터를 코드 수정 없이 관리합니다.</p></div></section><section className="admin-layout container"><aside className="admin-nav"><button className={tab==='today'?'active':''} onClick={()=>openTab('today')}><ListChecks/>오늘 할 일{todayCount>0&&<b>{todayCount}</b>}</button>{adminMenu.map(([group,items])=><React.Fragment key={group}><p className="admin-nav-group">{group}</p>{items.map(([id,label,I])=><button className={tab===id?'active':''} onClick={()=>openTab(id)} key={id}><I/>{label}</button>)}</React.Fragment>)}</aside><div className="admin-main">{notice&&<div className="admin-notice">{notice}</div>}{tab==='today'&&<TodayAdmin items={today} openTab={openTab}/>}{tab==='activities'&&<><div className="filter-row">{[['active','진행 중'],['archive','지난 활동']].map(([mode,label])=><button className={activityMode===mode?'active':''} onClick={()=>{setActivityMode(mode);setNotice('')}} key={mode}>{label}</button>)}</div><ActivityAdmin key={activityMode} items={activities} roster={roster} refresh={refresh} setNotice={setNotice} mode={activityMode}/></>} {tab==='coffee'&&<CoffeeChatAdmin chats={coffeeChats} {...coffeeAdmin} refresh={refresh} setNotice={setNotice}/>} {tab==='banners'&&<BannerAdmin items={banners} refresh={refresh} setNotice={setNotice}/>} {tab==='newsletters'&&<NewsletterAdmin items={newsletters} refresh={refresh} setNotice={setNotice}/>} {tab==='events'&&<EventAdmin items={events} refresh={refresh} setNotice={setNotice}/>} {tab==='notices'&&<NoticeAdmin items={notices} refresh={refresh} setNotice={setNotice}/>} {tab==='documents'&&<DocumentAdmin items={documents} refresh={refresh} setNotice={setNotice}/>} {tab==='suggestions'&&<SuggestionAdmin items={suggestions} refresh={refresh} setNotice={setNotice}/>} {tab==='members'&&<MemberAdmin items={members} currentId={profile.id} refresh={refresh} setNotice={setNotice}/>}</div></section></>;
+  return <><section className="admin-hero"><div className="container"><span className="eyebrow">SHIFT ADMIN</span><h1>운영 관리</h1><p>웹사이트의 운영 데이터를 코드 수정 없이 관리합니다.</p></div></section><section className="admin-layout container"><aside className="admin-nav"><button className={tab==='today'?'active':''} onClick={()=>openTab('today')}><ListChecks/>오늘 할 일{todayCount>0&&<b>{todayCount}</b>}</button>{adminMenu.map(([group,items])=><React.Fragment key={group}><p className="admin-nav-group">{group}</p>{items.map(([id,label,I])=><button className={tab===id?'active':''} onClick={()=>openTab(id)} key={id}><I/>{label}</button>)}</React.Fragment>)}</aside><div className="admin-main">{notice&&<div className="admin-notice">{notice}</div>}{tab==='today'&&<TodayAdmin items={today} openTab={openTab}/>}{tab==='activities'&&<><div className="filter-row">{[['active','진행 중'],['archive','아카이브']].map(([mode,label])=><button className={activityMode===mode?'active':''} onClick={()=>{setActivityMode(mode);setNotice('')}} key={mode}>{label}</button>)}</div><ActivityAdmin key={activityMode} items={activities} roster={roster} refresh={refresh} setNotice={setNotice} mode={activityMode}/></>} {tab==='coffee'&&<CoffeeChatAdmin chats={coffeeChats} {...coffeeAdmin} refresh={refresh} setNotice={setNotice}/>} {tab==='banners'&&<BannerAdmin items={banners} refresh={refresh} setNotice={setNotice}/>} {tab==='newsletters'&&<NewsletterAdmin items={newsletters} refresh={refresh} setNotice={setNotice}/>} {tab==='events'&&<EventAdmin items={events} refresh={refresh} setNotice={setNotice}/>} {tab==='records'&&<MemberRecordAdmin items={memberRecords} refresh={refresh} setNotice={setNotice}/>} {tab==='notices'&&<NoticeAdmin items={notices} refresh={refresh} setNotice={setNotice}/>} {tab==='documents'&&<DocumentAdmin items={documents} refresh={refresh} setNotice={setNotice}/>} {tab==='suggestions'&&<SuggestionAdmin items={suggestions} refresh={refresh} setNotice={setNotice}/>} {tab==='members'&&<MemberAdmin items={members} currentId={profile.id} refresh={refresh} setNotice={setNotice}/>}</div></section></>;
 }
 
 
@@ -82,7 +82,7 @@ function ActivityAdmin({items,roster,refresh,setNotice,mode='active'}){
   };
   const setStatus=async(item,status)=>{
     const {error}=await supabase.from('activities').update({status}).eq('id',item.id);
-    setNotice(error?error.message:status==='완료'?'활동이 완료 처리되어 지난 활동으로 이동했습니다.':'상태가 변경되었습니다.');
+    setNotice(error?error.message:status==='완료'?'활동이 완료 처리되어 아카이브로 이동했습니다.':'상태가 변경되었습니다.');
     refresh();
   };
   const remove=async item=>{
@@ -136,7 +136,7 @@ function ActivityAdmin({items,roster,refresh,setNotice,mode='active'}){
     setNotice(error?error.message:'사진이 삭제되었습니다.');refresh();
   };
   const showForm=adding||editing;
-  return <><SectionHead eyebrow={isArchive?'PAST ACTIVITIES':'ACTIVITIES'} title={editing?`${isArchive?'지난 활동':'활동'} 수정 — ${editing.title}`:isArchive?'지난 활동 관리':'활동 관리'} text={isArchive?'완료된 활동 기록을 등록·관리합니다. 참여 부원과 활동 사진을 붙이면 지난 활동 페이지에 표시됩니다.':"진행할 활동을 등록하고 참여 부원을 지정합니다. 상태를 '완료'로 바꾸면 지난 활동으로 이동합니다."} action={showForm?null:<Button onClick={()=>setAdding(true)}><Plus size={16}/>{isArchive?'지난 활동 추가':'새 활동'}</Button>}/>
+  return <><SectionHead eyebrow={isArchive?'ARCHIVE':'ACTIVITIES'} title={editing?`${isArchive?'아카이브':'활동'} 수정 — ${editing.title}`:isArchive?'아카이브 관리':'활동 관리'} text={isArchive?'완료된 활동 기록을 등록·관리합니다. 참여 부원과 활동 사진을 붙이면 아카이브 페이지에 표시됩니다.':"진행할 활동을 등록하고 참여 부원을 지정합니다. 상태를 '완료'로 바꾸면 아카이브로 이동합니다."} action={showForm?null:<Button onClick={()=>setAdding(true)}><Plus size={16}/>{isArchive?'아카이브 추가':'새 활동'}</Button>}/>
   {showForm&&<form className="admin-form" onSubmit={submit}>
     <label>활동명<input required value={form.title} onChange={e=>setForm({...form,title:e.target.value})}/></label>
     <label>유형<select value={form.activity_type} onChange={e=>setForm({...form,activity_type:e.target.value})}>{['프로젝트','스터디','세미나','행사'].map(x=><option key={x}>{x}</option>)}</select></label>
@@ -154,7 +154,7 @@ function ActivityAdmin({items,roster,refresh,setNotice,mode='active'}){
     {!isArchive&&<label>상태<select value={form.status} onChange={e=>setForm({...form,status:e.target.value})}><option>모집 중</option><option>진행 중</option></select></label>}
     <label className="wide">설명<textarea rows="3" value={form.description} onChange={e=>setForm({...form,description:e.target.value})}/></label>
     <label className="wide upload-label"><Upload/>홍보 포스터 (선택, 5MB 이하)<input type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>setPoster(e.target.files[0]||null)}/><span>{poster?.name||(editing?.poster_path?'기존 포스터 유지 (새 이미지를 선택하면 교체)':'이미지를 선택해주세요')}</span></label>
-    <div className="form-actions"><Button>{saving?'저장 중...':editing?'수정 저장':isArchive?'지난 활동 등록':'활동 등록'}</Button><button type="button" className="button secondary" onClick={cancelEdit}>취소</button></div>
+    <div className="form-actions"><Button>{saving?'저장 중...':editing?'수정 저장':isArchive?'아카이브 등록':'활동 등록'}</Button><button type="button" className="button secondary" onClick={cancelEdit}>취소</button></div>
   </form>}
   <AdminList>{list.map(item=><div className="admin-activity-row" key={item.id}>
     <div className="admin-list-row activity-grid-row">
@@ -293,6 +293,38 @@ function EventAdmin({items,refresh,setNotice}){
   const remove=async item=>{if(!confirm(`'${item.title}' 일정을 삭제할까요?`))return;const {error}=await supabase.from('calendar_events').delete().eq('id',item.id);setNotice(error?error.message:'일정이 삭제되었습니다.');if(editing?.id===item.id)cancelEdit();refresh();};
   const showForm=adding||editing;
   return <><SectionHead eyebrow="CALENDAR" title={editing?`일정 수정 — ${editing.title}`:'일정 관리'} text="시작일과 종료일 사이의 모든 날짜에 프로그램이 표시됩니다." action={showForm?null:<Button onClick={()=>setAdding(true)}><Plus size={16}/>새 일정</Button>}/>{showForm&&<form className="admin-form" onSubmit={submit}><label>일정명<input required value={form.title} onChange={e=>setForm({...form,title:e.target.value})}/></label><label>활동 종류<select value={form.event_type} onChange={e=>setForm({...form,event_type:e.target.value})}>{['프로젝트','스터디','세미나','행사'].map(x=><option key={x}>{x}</option>)}</select></label><label>시작일<input required type="date" value={form.event_date} onChange={e=>changeStartDate(e.target.value)}/></label><label>종료일<input required type="date" min={form.event_date} value={form.end_date} onChange={e=>setForm({...form,end_date:e.target.value})}/></label><label>시작 시간<input required type="time" value={form.start_time} onChange={e=>setForm({...form,start_time:e.target.value})}/></label><label>장소<input value={form.place} onChange={e=>setForm({...form,place:e.target.value})}/></label><label>공개 대상<select value={form.visibility} onChange={e=>setForm({...form,visibility:e.target.value})}><option value="public">전체 공개</option><option value="member">회원 전용</option></select></label><div className="form-actions"><Button>{editing?'수정 저장':'일정 등록'}</Button><button type="button" className="button secondary" onClick={cancelEdit}>취소</button></div></form>}<AdminList>{items.map(item=><div className="admin-list-row edit-grid-row" key={item.id}><div className={`mini-dot ${eventTone(item.event_type)}`}/><div><b>{item.title}</b><span>{item.event_date}{item.end_date&&item.end_date!==item.event_date?` — ${item.end_date}`:''} · {item.start_time?.slice(0,5)} · {item.place}</span></div><Badge tone={eventTone(item.event_type)}>{item.event_type}</Badge><button onClick={()=>startEdit(item)} title="수정" aria-label="수정"><Pencil/></button><button onClick={()=>remove(item)}><Trash2/></button></div>)}</AdminList></>}
+
+function MemberRecordAdmin({items,refresh,setNotice}){
+  const empty={title:'',record_type:'공모전·대회',year:items[0]?.year||new Date().getFullYear(),host:'',periods:[],result:'',intro:'',link:'',member_names:''};
+  const [form,setForm]=useState(empty);
+  const [adding,setAdding]=useState(false);
+  const [editing,setEditing]=useState(null);
+  const startAdd=()=>{setForm(empty);setAdding(true)};
+  const startEdit=item=>{setAdding(false);setEditing(item);window.scrollTo({top:0,behavior:'smooth'});setForm({title:item.title,record_type:item.record_type,year:item.year,host:item.host,periods:item.periods,result:item.result,intro:item.intro,link:item.link,member_names:item.member_names.join(', ')});};
+  const cancelEdit=()=>{setAdding(false);setEditing(null);setForm(empty)};
+  const submit=async e=>{
+    e.preventDefault();
+    const payload={...form,member_names:form.member_names.split(',').map(x=>x.trim()).filter(Boolean)};
+    const {error}=editing?await supabase.from('member_records').update(payload).eq('id',editing.id):await supabase.from('member_records').insert(payload);
+    setNotice(error?error.message:editing?'부원 기록이 수정되었습니다.':'부원 기록이 등록되었습니다.');
+    if(!error){cancelEdit();refresh();}
+  };
+  const remove=async item=>{if(!confirm(`'${item.title}' 기록을 삭제할까요?`))return;const {error}=await supabase.from('member_records').delete().eq('id',item.id);setNotice(error?error.message:'부원 기록이 삭제되었습니다.');if(editing?.id===item.id)cancelEdit();refresh();};
+  const showForm=adding||editing;
+  return <><SectionHead eyebrow="MEMBER RECORDS" title={editing?`부원 기록 수정 — ${editing.title}`:'부원 기록 관리'} text="활동 기록 폼에서 웹 공개를 고른 활동만 넣습니다. '이름 없이'를 고른 활동은 종류·활동 이름·성과만 넣고, '운영진 기록용'은 넣지 않습니다." action={showForm?null:<Button onClick={startAdd}><Plus size={16}/>새 기록</Button>}/>
+  {showForm&&<form className="admin-form" onSubmit={submit}>
+    <label>활동 이름<input required value={form.title} onChange={e=>setForm({...form,title:e.target.value})} placeholder="헬스케어 해커톤"/></label>
+    <label>종류<select value={form.record_type} onChange={e=>setForm({...form,record_type:e.target.value})}>{Object.keys(recordTypes).map(x=><option key={x}>{x}</option>)}</select></label>
+    <label>주최·단체 (선택)<input value={form.host} onChange={e=>setForm({...form,host:e.target.value})}/></label>
+    <label>연도<input required type="number" min="2026" value={form.year} onChange={e=>setForm({...form,year:e.target.value})}/></label>
+    <div className="wide record-period-picker"><b>시기 (해당하는 시기 모두)</b>{recordPeriods.map(p=><label className="check-label" key={p}><input type="checkbox" checked={form.periods.includes(p)} onChange={e=>setForm({...form,periods:recordPeriods.filter(x=>x===p?e.target.checked:form.periods.includes(x))})}/>{p}</label>)}</div>
+    <label className="wide">한 줄 소개 (선택)<textarea rows="2" value={form.intro} onChange={e=>setForm({...form,intro:e.target.value})}/></label>
+    <label>성과 (선택)<input value={form.result} onChange={e=>setForm({...form,result:e.target.value})}/></label>
+    <label>링크 (선택)<input type="url" value={form.link} onChange={e=>setForm({...form,link:e.target.value})} placeholder="https://..."/></label>
+    <label className="wide">이름 (이름 공개를 고른 사람만, 쉼표로 구분)<input value={form.member_names} onChange={e=>setForm({...form,member_names:e.target.value})}/></label>
+    <div className="form-actions"><Button>{editing?'수정 저장':'기록 등록'}</Button><button type="button" className="button secondary" onClick={cancelEdit}>취소</button></div>
+  </form>}
+  <AdminList>{items.map(item=><div className="admin-list-row edit-grid-row" key={item.id}><NotebookPen/><div><b>{item.title}</b><span>{[item.year,...item.periods].join(' · ')} · {item.member_names.join(', ')||'이름 없음'}</span></div><Badge tone={recordTypes[item.record_type]}>{item.record_type}</Badge><button onClick={()=>startEdit(item)} title="수정" aria-label="수정"><Pencil/></button><button onClick={()=>remove(item)} title="삭제" aria-label="삭제"><Trash2/></button></div>)}</AdminList></>}
 
 function NoticeAdmin({items,refresh,setNotice}){
   const empty={title:'',content:'',author_name:'운영진',published_at:new Date().toISOString().slice(0,10),is_pinned:false};
