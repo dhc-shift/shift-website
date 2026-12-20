@@ -68,7 +68,7 @@ VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your_key
 src/
 ├── main.jsx            앱 조립 + 라우팅 + 데이터 로딩
 ├── supabase.js         Supabase 클라이언트
-├── data.js             정적 콘텐츠 (메뉴, 아카이브 과거 기록 등)
+├── data.js             정적 콘텐츠 (메뉴, 연도별 조직도 등)
 ├── styles.css          전체 스타일
 ├── coffee-chat.css     커피챗 전용 스타일
 ├── components/         Header(드롭다운 메뉴·프로필) · Footer · 공용 UI · coffeeChat(커피챗 공용 조각)
@@ -85,6 +85,12 @@ google-apps-script/     시트 동기화 백업본 (원본은 시트의 Apps Scr
 1. `src/pages/`에 컴포넌트 파일 생성
 2. `src/main.jsx`의 `<Routes>`에 `<Route>` 추가
 3. 메뉴에 넣으려면 `src/data.js`의 `menuGroups`에 추가
+
+## 새해에 조직도 바꾸는 법
+
+1. `src/data.js`의 `orgs` 맨 앞에 새 연도 조직을 추가 (지난 조직은 지우지 않기)
+2. 소개 페이지에는 맨 앞 조직이 펼쳐지고, 지난 조직은 '2026년 조직'처럼 접혀 남음. 바로가기 주소는 `/about#org-2026`
+3. 배치는 본부 2개 기준. 본부 수가 바뀌면 `src/styles.css`의 `.org-branches`도 수정
 
 ## Google Sheets 동기화
 

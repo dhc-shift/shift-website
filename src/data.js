@@ -1,5 +1,5 @@
 // 사이트 정적 데이터. DB로 옮기기 전까지 여기서 관리합니다.
-import { Archive, Bell, CalendarDays, Coffee, FolderArchive, Lightbulb, Mail, MessageSquareText, Sparkles, UserPlus, Users } from 'lucide-react';
+import { Archive, Bell, CalendarDays, Coffee, FolderArchive, HeartHandshake, Lightbulb, Mail, MessageSquareText, Sparkles, UserPlus, Users } from 'lucide-react';
 
 // 최상위 3개 + 부속 메뉴. to는 setPage에 넘기는 경로, sections는 활성 표시에 쓰는 첫 경로 조각.
 export const menuGroups = [
@@ -24,6 +24,21 @@ export const menuGroups = [
 
 // 모집 기간에만 true. 헤더에 지원하기 버튼과 모집 중 표시가 나타납니다.
 export const RECRUIT_OPEN = false;
+
+// 조직도. 맨 앞이 소개 페이지에 펼쳐지는 현재 조직입니다.
+// 새해에는 새 조직을 맨 앞에 추가하고 지난 조직은 지우지 않습니다. 지난 조직은 그 아래 '2026년 조직'처럼 접혀 남습니다.
+// past는 임기 중 물러난 운영진(이름과 소속), core는 코어 부원(이름과 학번, 고학번순). 아직 없으면 빈 배열([])로 둡니다.
+export const orgs = [
+  {
+    year: 2026, leader: '유민준', vice: '최유진',
+    divisions: [
+      { name: '학술기획 본부', desc: '프로젝트 기획 · 운영 · 실행', tone: 'blue', icon: Lightbulb, members: ['김대희'] },
+      { name: '인사시스템 본부', desc: '인사관리 · 뉴스레터', tone: 'mint', icon: HeartHandshake, members: ['김시연', '이남주'] }
+    ],
+    past: [['김지원', '학술기획 본부'], ['김남훈', '인사시스템 본부']],
+    core: [['박준현', 22], ['이동우', 22], ['윤시내', 26], ['이민경', 26], ['한준', 26], ['형승우', 26]]
+  }
+];
 
 export const CONTACT_EMAIL = 'shiftysdh@gmail.com';
 export const GITHUB_ORG_URL = 'https://github.com/dhc-shift';
