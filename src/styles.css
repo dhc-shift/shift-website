@@ -173,6 +173,18 @@ body{font-size:16px}.eyebrow{font-size:12px}.badge{font-size:11px}.button,.text-
 .member-row:before{left:50px;right:50px}
 }
 
+/* 코어 부원: 두 본부 아래 박스 하나에 이름과 학번 */
+.org-core{width:100%;margin-top:56px;padding:24px 30px}
+.org-core>svg{color:var(--purple);margin-bottom:6px}
+.org-core-list{width:100%;display:grid;grid-template-columns:repeat(6,1fr);gap:18px 0;margin-top:20px;padding-top:20px;border-top:1px solid var(--line);text-align:center}
+.org-core-list b,.org-past b{display:block;font-size:16px}
+.org-core-list small,.org-past small{display:block;font-size:12px}
+/* 함께한 운영진: 임기 중 물러난 운영진. 이름과 소속만 적고 시점은 쓰지 않음 */
+.org-past{width:100%;flex-direction:row;justify-content:center;gap:40px;margin-top:14px;padding:18px 30px;box-shadow:none;text-align:center}
+.org-past>div:first-child{text-align:left}
+.member{font-size:16px}
+@media(max-width:620px){.org-core-list{grid-template-columns:repeat(3,1fr)}.org-past{flex-wrap:wrap;gap:14px 40px}.org-past>div:first-child{width:100%;text-align:center}}
+
 /* 활동 사진 관리 */
 .photo-grid{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:10px}
 .photo-thumb{position:relative;width:86px;height:86px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}

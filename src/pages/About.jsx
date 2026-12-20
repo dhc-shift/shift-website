@@ -1,5 +1,5 @@
 import React from 'react';
-import { CircleUserRound, HeartHandshake, Lightbulb } from 'lucide-react';
+import { CircleUserRound, HeartHandshake, Lightbulb, Users } from 'lucide-react';
 import { PageHero, SectionHead } from '../components/ui.jsx';
 
 export default function About({ summary }) { return <>
@@ -9,4 +9,4 @@ export default function About({ summary }) { return <>
   </>;
 }
 
-function OrgChart(){return <div className="org-chart"><div className="org-node chief"><span>LEADER</span><small>회장</small><b>유민준</b></div><div className="org-line vertical"/><div className="org-node vice"><span>VICE LEADER</span><small>부회장</small><b>최유진</b></div><div className="org-branches"><div className="org-branch"><div className="org-node division blue"><Lightbulb/><b>학술기획 본부</b><small>프로젝트 기획 · 운영 · 실행</small></div><div className="member-row">{['김대희','김지원'].map(x=><div className="member" key={x}><CircleUserRound/><span>{x}</span></div>)}</div></div><div className="org-branch"><div className="org-node division mint"><HeartHandshake/><b>인사시스템 본부</b><small>인사관리 · 뉴스레터</small></div><div className="member-row">{['김남훈','김시연','이남주'].map(x=><div className="member" key={x}><CircleUserRound/><span>{x}</span></div>)}</div></div></div></div>}
+function OrgChart(){return <div className="org-chart"><div className="org-node chief"><span>LEADER</span><small>회장</small><b>유민준</b></div><div className="org-line vertical"/><div className="org-node vice"><span>VICE LEADER</span><small>부회장</small><b>최유진</b></div><div className="org-branches"><div className="org-branch"><div className="org-node division blue"><Lightbulb/><b>학술기획 본부</b><small>프로젝트 기획 · 운영 · 실행</small></div><div className="member-row">{['김대희'].map(x=><div className="member" key={x}><CircleUserRound/><span>{x}</span></div>)}</div></div><div className="org-branch"><div className="org-node division mint"><HeartHandshake/><b>인사시스템 본부</b><small>인사관리 · 뉴스레터</small></div><div className="member-row">{['김시연','이남주'].map(x=><div className="member" key={x}><CircleUserRound/><span>{x}</span></div>)}</div></div></div><div className="org-node org-core"><Users/><b>코어 부원</b><small>프로그램 기획 · 운영 참여</small><div className="org-core-list">{[['박준현',22],['이동우',22],['윤시내',26],['이민경',26],['한준',26],['형승우',26]].map(([name,year])=><div key={name}><b>{name}</b><small>{year}학번</small></div>)}</div></div><div className="org-node org-past"><div><b>함께한 운영진</b><small>2026년 운영을 함께했습니다</small></div>{[['김지원','학술기획 본부'],['김남훈','인사시스템 본부']].map(([name,division])=><div key={name}><b>{name}</b><small>{division}</small></div>)}</div></div>}
